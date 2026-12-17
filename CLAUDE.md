@@ -31,7 +31,13 @@ Web dựng video TikTok riêng cho Hiền. Hiền thả clip (thường quay b�
 
 ## Cấu trúc
 
-- `src/` trang web (Vite + React). `src/remotion/` các composition Remotion. `src/lib/` hàm thuần (khổ, clip, preset).
+- `src/` trang web (Vite + React). `src/remotion/` các composition Remotion. `src/lib/` hàm thuần:
+  - `analyze.ts` lấy khung hình nhỏ + tiếng mono 16 kHz trong trình duyệt, tìm khoảng lặng.
+  - `beats.ts` tìm tempo và beat của nhạc nền.
+  - `plan.ts` chuẩn hoá kế hoạch Gemini trả về và giữ luật cứng (10 chữ, 1 dòng, cắt ≤ 3 giây, cắt đúng beat khi tắt tiếng gốc, zoom cả khung quanh mặt).
+- Gemini chỉ chọn đoạn, điểm mặt, caption. Mọi luật cứng nằm trong code, không tin AI tự giữ.
+- `/api/plan` nhận khung hình + tiếng (gói dưới 4 MB vì Vercel giới hạn 4,5 MB), gọi Gemini bằng REST (`server/gemini.ts`), lời dặn ở `server/prompt.ts`. Model: biến `GEMINI_MODEL` nếu có, không thì tự chọn bản Flash mới nhất, hết lượt thì thử Flash-Lite.
+- Import giữa các file server phải có đuôi `.js` (Vercel chạy /api dạng ESM không gói).
 - `api/` hàm Vercel, export `GET`/`POST` nhận `Request`, trả `Response`.
 - `server/` code dùng chung cho hàm Vercel (`auth.ts`) và cầu nối chạy hàm khi `npm run dev` (`dev-api.ts`).
 - Các gói `remotion` và `@remotion/*` phải cùng một phiên bản, ghi đúng số, không có `^`.
@@ -42,6 +48,7 @@ Web dựng video TikTok riêng cho Hiền. Hiền thả clip (thường quay b�
 ```
 npm install
 echo "APP_PASSWORD=mat-khau-thu" > .env.local
+echo "GEMINI_API_KEY=..." >> .env.local
 npm run dev
 npm run build
 ```

@@ -53,7 +53,7 @@ export const App: React.FC = () => {
         </div>
       ) : null}
       {auth === 'signed-out' ? <Login onSignedIn={() => setAuth('signed-in')} /> : null}
-      {auth === 'signed-in' ? <Editor /> : null}
+      {auth === 'signed-in' ? <Editor onSignedOut={() => setAuth('signed-out')} /> : null}
     </div>
   );
 };

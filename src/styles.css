@@ -211,3 +211,46 @@ button:disabled {
   margin: 0;
   font-weight: 700;
 }
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0 4px;
+  color: var(--pink-deep);
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+
+.plan {
+  margin-top: 16px;
+}
+
+.plan h2 {
+  margin: 12px 0 8px;
+}
+
+.captions {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.captions li {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.captions button {
+  padding: 6px 10px;
+}
