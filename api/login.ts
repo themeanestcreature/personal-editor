@@ -1,4 +1,4 @@
-import {getAppPassword, json, passwordMatches, sessionCookie} from '../server/auth';
+import {getAppPassword, json, passwordMatches, sessionCookie} from '../server/auth.js';
 
 export async function POST(request: Request): Promise<Response> {
   if (!getAppPassword()) {

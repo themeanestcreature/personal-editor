@@ -1,4 +1,4 @@
-import {getAppPassword, isSignedIn, json} from '../server/auth';
+import {getAppPassword, isSignedIn, json} from '../server/auth.js';
 
 export async function GET(request: Request): Promise<Response> {
   if (!getAppPassword()) {
